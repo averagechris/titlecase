@@ -1,4 +1,4 @@
-use std::io::{self, BufRead};
+use std::io::{self, BufRead, Write};
 use titlecase::titlecase;
 
 fn main() {
@@ -13,11 +13,12 @@ fn main() {
                 let trailing = &line[line.trim_end().len()..];
                 let titled = titlecase(&line);
 
-                println!("{}{}{}", leading, titled, trailing)
+                print!("{}{}{}", leading, titled, trailing)
             }
             Err(error) => {
                 eprintln!("{}", error);
             }
         }
     }
+    io::stdout().flush().unwrap();
 }
